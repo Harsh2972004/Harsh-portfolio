@@ -1,0 +1,9 @@
+@layer components {
+  .navbar {
+    @apply max-w-7xl mx-auto px-8 flex h-16 md:h-20 items-center justify-between;
+  }
+
+  .links {
+    @apply flex items-center justify-between;
+  }
+}
