@@ -1,9 +1,25 @@
 @layer components {
   .navbar {
-    @apply max-w-7xl mx-auto px-8 flex h-16 md:h-20 items-center justify-between;
+    @apply max-w-7xl mx-auto px-10 py-4 flex h-20 md:h-24 items-center justify-between;
   }
 
   .links {
-    @apply flex items-center justify-between;
+    @apply flex items-center justify-between gap-8 font-semibold text-sub-text text-sm;
+  }
+
+  .overlay {
+    @apply fixed inset-0 bg-black/80 backdrop-blur-xs md:hidden transition-opacity duration-300;
+  }
+
+  .slide-in-content {
+    @apply p-14 flex flex-col gap-10 text-white transition-transform duration-300;
+  }
+
+  .hero {
+    @apply px-10 flex flex-col gap-10 items-center justify-center min-h-[80vh];
+  }
+
+  .status-badge {
+    @apply bg-[#F2F2F2] inline-flex items-center gap-2 px-6 py-4 w-fit rounded-full text-sub-text text-sm font-medium;
   }
 }

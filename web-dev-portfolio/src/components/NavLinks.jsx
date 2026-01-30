@@ -1,5 +1,3 @@
-import { FaRegMoon } from "react-icons/fa";
-
 const NavLinks = () => {
   return (
     <>
@@ -14,11 +12,6 @@ const NavLinks = () => {
       </li>
       <li>
         <a href="#contact">Contact</a>
-      </li>
-      <li className="hidden md:block">
-        <button>
-          <FaRegMoon />
-        </button>
       </li>
     </>
   );

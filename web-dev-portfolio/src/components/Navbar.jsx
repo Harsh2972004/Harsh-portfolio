@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
-import { GiHamburgerMenu } from "react-icons/gi";
 import { FaRegMoon } from "react-icons/fa";
+import { IoIosMenu } from "react-icons/io";
 import { IoSunnyOutline } from "react-icons/io5";
 import DesktopNav from "./DesktopNav";
 import MobileNav from "./MobileNav";
@@ -15,11 +15,13 @@ const Navbar = () => {
 
   return (
     <header className="navbar">
-      <Link to="/">Logo</Link>
+      <Link to="/">
+        <h4 className="font-black text-2xl">HS.</h4>
+      </Link>
       <DesktopNav />
-      <div className="flex md:hidden items-center gap-4">
+      <div className="flex md:hidden items-center gap-8">
         <FaRegMoon />
-        <GiHamburgerMenu onClick={() => setOpen(true)} />
+        <IoIosMenu size={34} onClick={() => setOpen(true)} />
       </div>
       <MobileNav open={open} onClose={onClose} />
     </header>

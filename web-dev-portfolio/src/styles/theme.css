@@ -14,4 +14,7 @@
 
   /* ----COLORS---- */
   --color-bg: #f7f7f8;
+  --color-sub-text: #6e6e75;
+  --color-accent-color: #6a47f5;
+  --color-accent-color-hover: #7e46f4;
 }
