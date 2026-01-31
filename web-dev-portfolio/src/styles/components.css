@@ -1,6 +1,6 @@
 @layer components {
   .navbar {
-    @apply max-w-7xl mx-auto px-10 py-4 flex h-20 md:h-24 items-center justify-between;
+    @apply max-w-7xl mx-auto px-10 py-4 mb-4 flex h-20 md:h-24 items-center justify-between;
   }
 
   .links {
@@ -8,7 +8,7 @@
   }
 
   .overlay {
-    @apply fixed inset-0 bg-black/80 backdrop-blur-xs md:hidden transition-opacity duration-300;
+    @apply fixed inset-0 bg-black/80 backdrop-blur-xs md:hidden transition-transform duration-300;
   }
 
   .slide-in-content {
@@ -19,7 +19,56 @@
     @apply px-10 flex flex-col gap-10 items-center justify-center min-h-[80vh];
   }
 
+  .hero-btn {
+    @apply px-10 py-4 font-medium transition-all duration-300 rounded-2xl cursor-pointer;
+  }
+
   .status-badge {
     @apply bg-[#F2F2F2] inline-flex items-center gap-2 px-6 py-4 w-fit rounded-full text-sub-text text-sm font-medium;
+  }
+
+  .gradient-text {
+    background: var(--gradient-accent);
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+  }
+
+  .about {
+    @apply max-w-7xl px-10 py-24 md:py-28 lg:py-8 mx-auto flex items-center min-h-[80vh];
+  }
+
+  .small-heading {
+    @apply text-accent-color font-semibold;
+  }
+
+  .about-para {
+    @apply text-sub-text leading-7;
+  }
+
+  .footer {
+    @apply max-w-7xl p-10 text-sub-text text-sm font-medium mx-auto flex flex-col md:flex-row items-center justify-between;
+  }
+
+  .float {
+    animation: float;
+    animation-duration: 3s;
+    animation-iteration-count: infinite;
+  }
+
+  .tech-stack-pills {
+    @apply flex items-center gap-4 border border-sub-text/20 rounded-full p-4;
+  }
+
+  @keyframes float {
+    0% {
+      transform: translateY(0px);
+    }
+    50% {
+      transform: translateY(-10px);
+    }
+    100% {
+      transform: translateY(0px);
+    }
   }
 }

@@ -1,3 +1,7 @@
+import { FiGithub, FiLinkedin, FiMail } from "react-icons/fi";
+import { IoIosArrowRoundForward } from "react-icons/io";
+import { LuMouse } from "react-icons/lu";
+
 const Hero = () => {
   return (
     <section className="hero">
@@ -15,23 +19,35 @@ const Hero = () => {
       <div className="flex flex-col items-center">
         <div className="w-max text-left">
           <h3 className=" md:text-2xl text-xl font-semibold">Hi, I'm Harsh</h3>
-          <h1 className=" md:text-7xl text-5xl font-black text-center">
-            Full Stack Web <br />
-            Developer
+          <h1 className=" md:text-7xl text-5xl font-bold text-center">
+            Full Stack{" "}
+            <span className="gradient-text">
+              Web <br />
+              Developer
+            </span>
           </h1>
         </div>
       </div>
-      <p className=" text-sub-text text-center -mt-4">
-        I build scalable MERN & GraphQL applications with clean UX and real
-        authentication.
+      <p className=" text-sub-text text-center text-lg w-2/3 xl:w-1/3 -mt-4">
+        Turning complex ideas into scalable, user-centric full-stack web
+        applications.
       </p>
-      <div className="flex flex-col md:flex-row Items-center gap-6">
-        <button className="px-14 py-4 text-white font-medium bg-accent-color hover:bg-accent-color-hover rounded-2xl text-base">
-          View Projects
+      <div className="flex flex-col items-center md:flex-row Items-center gap-6">
+        <button className="hero-btn flex items-center gap-2 text-white  bg-accent-color hover:bg-accent-color-hover">
+          View Projects <IoIosArrowRoundForward size={26} />
         </button>
-        <button className="px-10 py-4 border border-sub-text rounded-xl">
+        <button className="hero-btn w-5/6 md:w-auto border border-gray-300 hover:bg-gray-200">
           Get In Touch
         </button>
+      </div>
+      <div className="flex items-center gap-6 text-sub-text">
+        <FiGithub size={24} />
+        <FiLinkedin size={24} />
+        <FiMail size={24} />
+      </div>
+      <div className="flex flex-col items-center text-sub-text float -mt-2">
+        <span>scroll</span>
+        <LuMouse size={24} />
       </div>
     </section>
   );

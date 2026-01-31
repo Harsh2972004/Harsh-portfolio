@@ -1,4 +1,3 @@
-import { Link } from "react-router-dom";
 import { FaRegMoon } from "react-icons/fa";
 import { IoIosMenu } from "react-icons/io";
 import { IoSunnyOutline } from "react-icons/io5";
@@ -14,16 +13,18 @@ const Navbar = () => {
   };
 
   return (
-    <header className="navbar">
-      <Link to="/">
-        <h4 className="font-black text-2xl">HS.</h4>
-      </Link>
-      <DesktopNav />
-      <div className="flex md:hidden items-center gap-8">
-        <FaRegMoon />
-        <IoIosMenu size={34} onClick={() => setOpen(true)} />
+    <header className="sticky top-0 bg-white/10 backdrop-blur-sm">
+      <div className="navbar">
+        <a href="#">
+          <h4 className="font-black text-2xl">HS.</h4>
+        </a>
+        <DesktopNav />
+        <div className="flex md:hidden items-center gap-8">
+          <FaRegMoon />
+          <IoIosMenu size={34} onClick={() => setOpen(true)} />
+        </div>
+        <MobileNav open={open} onClose={onClose} />
       </div>
-      <MobileNav open={open} onClose={onClose} />
     </header>
   );
 };

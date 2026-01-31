@@ -1,8 +1,9 @@
+import { createPortal } from "react-dom";
 import NavLinks from "./NavLinks";
 import { IoClose } from "react-icons/io5";
 
 const MobileNav = ({ open, onClose }) => {
-  return (
+  return createPortal(
     <div
       className={`overlay ${open ? "opacity-100 pointer-events-auto" : "opacity-0 pointer-events-none"}`}
     >
@@ -16,7 +17,8 @@ const MobileNav = ({ open, onClose }) => {
           <NavLinks />
         </ul>
       </div>
-    </div>
+    </div>,
+    document.getElementById("ui-root"),
   );
 };
 
