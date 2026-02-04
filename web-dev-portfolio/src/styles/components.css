@@ -1,14 +1,41 @@
 @layer components {
+  /* Theme-aware base classes */
+  .bg-page {
+    background-color: var(--color-bg);
+  }
+
+  .bg-card {
+    background-color: var(--color-card-bg);
+  }
+
+  .bg-navbar {
+    @apply bg-bg-navbar/20;
+  }
+
+  .text-main {
+    color: var(--color-text);
+  }
+
+  .text-muted {
+    color: var(--color-sub-text);
+  }
+
+  .border-theme {
+    border-color: var(--color-border);
+  }
+
+  /* ----- */
+
   .navbar {
-    @apply max-w-7xl mx-auto px-10 py-4 mb-4 flex h-20 md:h-24 items-center justify-between;
+    @apply max-w-7xl mx-auto px-10 py-4 flex h-20 md:h-24 items-center justify-between;
   }
 
   .links {
-    @apply flex items-center justify-between gap-8 font-semibold text-sub-text text-sm;
+    @apply flex items-center justify-between gap-8 font-bold text-sub-text text-sm;
   }
 
   .overlay {
-    @apply fixed inset-0 bg-black/80 backdrop-blur-xs md:hidden transition-transform duration-300;
+    @apply fixed inset-0 z-50 bg-black/80 backdrop-blur-xs md:hidden transition-opacity duration-300;
   }
 
   .slide-in-content {
@@ -16,7 +43,7 @@
   }
 
   .hero {
-    @apply px-10 flex flex-col gap-10 items-center justify-center min-h-[80vh];
+    @apply px-10 py-8 md:py-14 flex flex-col gap-10 items-center justify-center min-h-[80vh];
   }
 
   .hero-btn {
@@ -24,7 +51,7 @@
   }
 
   .status-badge {
-    @apply bg-[#F2F2F2] inline-flex items-center gap-2 px-6 py-4 w-fit rounded-full text-sub-text text-sm font-medium;
+    @apply bg-bg-navbar border border-sub-text/20 inline-flex items-center gap-2 px-6 py-4 w-fit rounded-full text-sub-text text-sm font-medium;
   }
 
   .gradient-text {
@@ -34,8 +61,8 @@
     color: transparent;
   }
 
-  .about {
-    @apply max-w-7xl px-10 py-24 md:py-28 lg:py-8 mx-auto flex items-center min-h-[80vh];
+  .section-container {
+    @apply max-w-7xl w-full px-10 py-8 scroll-mt-24 mx-auto flex items-center min-h-[80vh];
   }
 
   .small-heading {
@@ -44,6 +71,18 @@
 
   .about-para {
     @apply text-sub-text leading-7;
+  }
+
+  .project-card {
+    @apply w-full md:w-4/5 xl:w-6/10 rounded-xl bg-card-bg border border-sub-text/20 shadow-2xl hover:-translate-y-2 transition-transform duration-300;
+  }
+
+  .project-stack-pill {
+    @apply text-center text-text bg-sub-text/20 text-xs rounded-full p-1 font-medium;
+  }
+
+  .project-card-btn {
+    @apply flex items-center w-full py-2 justify-center gap-4 h-10 rounded-xl font-semibold duration-300 transition-colors;
   }
 
   .footer {
@@ -57,7 +96,7 @@
   }
 
   .tech-stack-pills {
-    @apply flex items-center gap-4 border border-sub-text/20 rounded-full p-4;
+    @apply flex items-center gap-4 border border-sub-text/20 rounded-full hover:bg-accent-color/90 hover:text-white transition-colors duration-100 p-4;
   }
 
   @keyframes float {

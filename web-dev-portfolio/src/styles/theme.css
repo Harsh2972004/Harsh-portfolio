@@ -14,9 +14,12 @@
 
   /* ----COLORS---- */
   --color-bg: #f7f7f8;
+  --color-card-bg: #ffffff;
+  --color-text: #1a1a1a;
   --color-sub-text: #6e6e75;
   --color-accent-color: #6a47f5;
   --color-accent-color-hover: #7e46f4;
+  --color-bg-navbar: #ffffff;
 
   /* ----GRADIENT---- */
   --gradient-accent: linear-gradient(
@@ -24,4 +27,16 @@
     hsl(252 90% 62%) 0%,
     hsl(280 85% 60%) 100%
   );
+}
+
+/* Manual dark mode class */
+.dark {
+  --color-bg: #0a0a0a;
+  --color-card-bg: #17171c;
+  --color-text: #f7f7f8;
+  --color-sub-text: #a1a1a8;
+  --color-accent-color: #8b6bff;
+  --color-accent-color-hover: #9d7fff;
+  --color-border: rgba(161, 161, 168, 0.2);
+  --color-bg-navbar: #17171c;
 }

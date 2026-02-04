@@ -1,5 +1,5 @@
 import NavLinks from "./NavLinks";
-import { FaRegMoon } from "react-icons/fa";
+import ThemeToggle from "./ThemeToggle";
 
 const DesktopNav = () => {
   return (
@@ -7,9 +7,9 @@ const DesktopNav = () => {
       <ul className="hidden md:flex links">
         <NavLinks />
       </ul>
-      <button className=" hidden md:block">
-        <FaRegMoon size={16} />
-      </button>
+      <div className=" hidden md:block">
+        <ThemeToggle />
+      </div>
     </div>
   );
 };

@@ -1,27 +1,49 @@
-import { FaRegMoon } from "react-icons/fa";
 import { IoIosMenu } from "react-icons/io";
-import { IoSunnyOutline } from "react-icons/io5";
 import DesktopNav from "./DesktopNav";
 import MobileNav from "./MobileNav";
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import ThemeToggle from "./ThemeToggle";
 
 const Navbar = () => {
   const [open, setOpen] = useState(false);
+
+  const [verticalScroll, setVerticalScroll] = useState(0);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      setVerticalScroll(window.scrollY);
+    };
+
+    window.addEventListener("scroll", handleScroll);
+
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+    };
+  }, []);
 
   const onClose = () => {
     setOpen(false);
   };
 
   return (
-    <header className="sticky top-0 bg-white/10 backdrop-blur-sm">
+    <header
+      className={`sticky top-0 z-40 bg-navbar backdrop-blur-xl ${verticalScroll > 0 ? "border-b border-sub-text/20" : ""}`}
+    >
       <div className="navbar">
         <a href="#">
-          <h4 className="font-black text-2xl">HS.</h4>
+          <h4 className="text-main font-black text-2xl">
+            HS
+            <span className="text-accent-color">.</span>
+          </h4>
         </a>
         <DesktopNav />
         <div className="flex md:hidden items-center gap-8">
-          <FaRegMoon />
-          <IoIosMenu size={34} onClick={() => setOpen(true)} />
+          <ThemeToggle />
+          <IoIosMenu
+            className="text-main"
+            size={34}
+            onClick={() => setOpen(true)}
+          />
         </div>
         <MobileNav open={open} onClose={onClose} />
       </div>

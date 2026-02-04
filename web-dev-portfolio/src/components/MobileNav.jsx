@@ -14,7 +14,7 @@ const MobileNav = ({ open, onClose }) => {
           <IoClose size={34} />
         </button>
         <ul className="flex flex-col gap-6 text-3xl font-medium">
-          <NavLinks />
+          <NavLinks onClose={onClose} />
         </ul>
       </div>
     </div>,
